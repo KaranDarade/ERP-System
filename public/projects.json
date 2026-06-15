@@ -1,0 +1,19 @@
+{
+  "id": "erp-system",
+  "name": "Aurora ERP",
+  "tagline": "Real-time Operational Command Center",
+  "description": "A single-page enterprise resource planning dashboard with 8 interactive modules (HRMS, Payroll, Attendance, Finance, Inventory, Sales CRM, Projects, Compliance), real-time notifications, analytics charts (Recharts), employee directory with 1,000 seeded records, and live action simulations.",
+  "techStack": ["React 19", "TypeScript 6", "Vite 8", "Recharts", "Lucide React", "clsx"],
+  "features": [
+    "8 interactive ERP modules with live state actions",
+    "Real-time notification stream every 4.5 seconds",
+    "Department analytics bar chart & revenue vs payroll area chart",
+    "Employee directory with search, filter, and biodata view",
+    "CSV export of employee master data",
+    "1,000 seeded realistic employee records"
+  ],
+  "repoUrl": "https://github.com/KaranDarade/ERP-System",
+  "liveUrl": null,
+  "thumbnail": null,
+  "year": 2026
+}
