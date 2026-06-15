@@ -13,11 +13,13 @@ import {
   Factory,
   Gauge,
   HeartPulse,
+  Menu,
   Search,
   ShieldCheck,
   UserRoundCheck,
   UsersRound,
   Wifi,
+  X,
 } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -90,6 +92,7 @@ const dealStages: SalesDeal['stage'][] = ['Lead', 'Qualified', 'Proposal', 'Nego
 
 function App() {
   const [activeModule, setActiveModule] = useState<ModuleName>('HRMS')
+  const [sidebarOpen, setSidebarOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [selectedDepartment, setSelectedDepartment] = useState('All')
   const [selectedEmployeeId, setSelectedEmployeeId] = useState(employees[0].id)
@@ -303,20 +306,25 @@ function App() {
 
   return (
     <div className="app-shell">
-      <aside className="sidebar">
+      <div className={`sidebar-overlay ${sidebarOpen ? 'visible' : ''}`} onClick={() => setSidebarOpen(false)} />
+
+      <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="brand">
           <Factory />
           <div>
             <strong>Aurora ERP</strong>
             <span>Real-time command center</span>
           </div>
+          <button className="sidebar-close" onClick={() => setSidebarOpen(false)}>
+            <X size={20} />
+          </button>
         </div>
         <nav>
           {modules.map((module) => (
             <button
               className={activeModule === module.name ? 'nav-button active' : 'nav-button'}
               key={module.name}
-              onClick={() => setActiveModule(module.name)}
+              onClick={() => { setActiveModule(module.name); setSidebarOpen(false) }}
             >
               <module.icon size={18} />
               {module.name}
@@ -333,6 +341,9 @@ function App() {
       </aside>
 
       <main>
+        <button className="sidebar-toggle" onClick={() => setSidebarOpen(true)}>
+          <Menu size={20} />
+        </button>
         <header className="hero-panel">
           <div>
             <span className="eyebrow">
